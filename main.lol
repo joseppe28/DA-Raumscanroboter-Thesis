@@ -7,6 +7,8 @@
 \contentsline {lstlisting}{\numberline {2.3}Java-Beispiel von Datei}{6}{lstlisting.2.3}%
 \contentsline {lstlisting}{\numberline {2.4}Python-Beispiel von Datei}{6}{lstlisting.2.4}%
 \addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
 \def \@chapapp {\appendixname }
 \addvspace {10\p@ }
 \providecommand \tocbasic@end@toc@file {}\tocbasic@end@toc@file 
