@@ -1,3 +1,71 @@
-\chapter{Mikrocontroller}
+\chapter{Mikrocontroller und Sensorik}
 \ofoot{Josef Messner}
-test test test
+
+\section{Auswahl der Mikrocontroller}
+
+Für die Steuerung unseres Roboters verwenden wir eine Kombination aus einem Raspberry PI 5 und einem Arduino Mega mit einem eigenen Motortreiber
+
+\subsection{Raspberry PI 5}
+Da während der Laufzeit des Programmes sowohl die Daten gelesen und verarbeitet werden, benötigen wir einen kleinen Micro-PC. 
+Ebenfalls würde Dieser einen leistungsstarken Prozessor und mindestens 6-8GB RAM benötigen, weshalb wir uns für das neuste Modell den Raspberry PI 5 8GB entschieden haben.
+
+\subsection{Arduino Mega + RAMPS 1.4}
+Da ein Raspberry PI aber nicht für die Steuerung von Motoren oder Aktoren ausgelegt ist entschieden wir uns dort wieder einen Mikrocontroller einzusetzen. 
+Als Vorlage dienten hier alte 3D-Drucker die auch eine Kombination aus Arduinos und Motortreiber nutzten um deren Motoren mit simplen GMBL? Befehlen zu steuern. 
+Ähnlich wie bei den Druckern verwenden wir auch ein Befehl-System zur Kommunikation und Steuerung. 
+Dabei wird der Motortreiber, bei uns ein RAMPS 1.4 auf den Arduino Mega angebracht.
+
+\section{LIDAR}
+
+\subsection{Was ist ein LIDAR}
+
+Ein Lidar (Light Detection and ranging) ist ein Sensor der mithilfe von Lichtwellen Entfernungen messen kann.
+Er sendet dabei einen Lichtstrahl aus und mist die Zeit bis dieser wieder zurück kommt, und wandelt diese mit der Lichtgeschwindigkeit (C) in eine Entfernung um.
+Damit er nicht andere Elektromagnetische Wellen misst, senden LIDAR eien spezielle Frequenz aus und reagieren auch nur auf diese.
+Da bei einem Aufprall Licht nicht immer perfekt reflektiert wird kommt nicht immer 100 \faPercent des gesendetes Strahls zurück. Je nach LIDAR gibt dieser den Prozentsatz auch bei der Messung an. 
+
+Generell unterscheidet man zwischen mehreren LIDAR-Typen 
+
+\subsubsection{2D-LIDAR}
+
+\subsubsection{3D-LIDAR}
+
+
+
+
+\subsection{Auswahl des LIDARs}
+Bei der Auswahl des LIDARs haben wir uns anhand von mehreren Kriterien für den A1 Lidar von RPLIDAR entschieden
+
+\section{Setup der Mikrocontroller}
+
+\subsection{Raspberry PI 5 - Setup}
+Auf dem Raspberry PI ist Ubuntu 24.4 LTS installiert, was ein spezielles Linux Betriebssystem für Server ist, also keine grafische Oberfläche besitzt.
+Beim Einrichten des Betriebsystems, auf einem externem Gerät, wurde alles benötigte für eine SSH-Verbindung eingerichtet. 
+
+Nach der instalation des Betriebsystem wurden alle Einstellungen mithilfe von SSH auf dem Raspberry selbst gemacht. 
+
+Anschließend wurden die für den Betrieb des Systems erforderlichen Softwarepakete installiert. Dazu zählen hauptsächlich ROS 2, dessen Funktionsweise im folgenden Kapitel näher erläutert wird, sowie die zugehörigen Erweiterungen zur Anbindung des SLAMTEC-LiDAR-Sensors.
+Für die Entwicklung der Python-Anwendung werden außerdem verschiedene Bibliotheken wie NumPy zur numerischen Datenverarbeitung und Asyncio zur asynchronen Programmausführung verwendet.
+Zusätzlich wurden Werkzeuge eingerichtet, welche die Entwicklung und Wartung des Systems erleichtern. Dazu gehören SSH für den Fernzugriff auf den Raspberry Pi sowie Git zur Versionsverwaltung des Quellcodes.
+
+\section{ROS}
+ROS (Robot Operating System) ist ein Open-Source-Framework zur Entwicklung von Robotersystemen. Es ermöglicht die Kommunikation zwischen unabhängigen Softwarekomponenten, sogenannten Nodes, und stellt standardisierte Schnittstellen zur Verarbeitung von Sensordaten, Steuerung von Aktoren sowie Navigation bereit. Trotz seines Namens ist ROS kein eigenständiges Betriebssystem, sondern baut auf einem bestehenden Betriebssystem auf.
+
+\section{Kommuniktion mit dem Mikrocontroller}
+Damit der Raspberry PI die Motoren ansteuern kann wird ein GRBL inspiriertes Systemm verwendet. Hierbei verwenden wir vorprogrammierte Befehle wie L10 welcher den LIDAR-Motor um 10 Steps dreht. 
+Für die kommunikation wird eine UART(Universal Asynchronous Receiver/Transmitter) Bridge, wodurch der Raspberry PI über eine USB-Schnittstelle Serielle Befehle senden und empfangen kann. 
+
+\chapter{Erhaltung und Verarbeitung der Daten}
+
+\section{Die erhaltenen Daten}
+
+\section{Umwandlung der Daten}
+
+\chapter{Navigation des Roboters}
+
+\section{SLAM}
+
+\section{Frontier Exploration}
+
+\section{Lidar-Correction}
+
