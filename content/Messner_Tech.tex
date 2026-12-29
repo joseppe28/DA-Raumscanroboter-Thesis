@@ -1,71 +1,177 @@
 \chapter{Mikrocontroller und Sensorik}
 \ofoot{Josef Messner}
 
-\section{Auswahl der Mikrocontroller}
+\section{Auswahl der Steuerungskomponenten}
 
-Für die Steuerung unseres Roboters verwenden wir eine Kombination aus einem Raspberry PI 5 und einem Arduino Mega mit einem eigenen Motortreiber
+Für die Steuerung des Roboters wird eine Kombination aus einem Raspberry Pi 5 und einem Arduino Mega mit einer Motortreiberplatine verwendet.
 
-\subsection{Raspberry PI 5}
-Da während der Laufzeit des Programmes sowohl die Daten gelesen und verarbeitet werden, benötigen wir einen kleinen Micro-PC. 
-Ebenfalls würde Dieser einen leistungsstarken Prozessor und mindestens 6-8GB RAM benötigen, weshalb wir uns für das neuste Modell den Raspberry PI 5 8GB entschieden haben.
+\subsection{Raspberry Pi 5}
+
+Da während der Laufzeit des Programms sowohl Daten erfasst als auch verarbeitet werden, wird ein leistungsfähiger Einplatinencomputer benötigt.
+Um ausreichend Rechenleistung und Arbeitsspeicher zur Verfügung zu haben, fiel die Wahl auf einen Raspberry Pi 5 mit 8 GB RAM.
 
 \subsection{Arduino Mega + RAMPS 1.4}
-Da ein Raspberry PI aber nicht für die Steuerung von Motoren oder Aktoren ausgelegt ist entschieden wir uns dort wieder einen Mikrocontroller einzusetzen. 
-Als Vorlage dienten hier alte 3D-Drucker die auch eine Kombination aus Arduinos und Motortreiber nutzten um deren Motoren mit simplen GMBL? Befehlen zu steuern. 
-Ähnlich wie bei den Druckern verwenden wir auch ein Befehl-System zur Kommunikation und Steuerung. 
-Dabei wird der Motortreiber, bei uns ein RAMPS 1.4 auf den Arduino Mega angebracht.
 
-\section{LIDAR}
+Da der Raspberry Pi nicht für die direkte Ansteuerung der verwendeten Motoren ausgelegt ist, wird für diese Aufgabe zusätzlich ein Mikrocontroller eingesetzt.
+Als Vorlage dienten klassische 3D-Drucker, die ebenfalls eine Kombination aus Mikrocontrollern und Motortreibern nutzen, um ihre Motoren mithilfe von G-Code-Befehlen zu steuern.
+Ähnlich wie bei den 3D-Druckern kommt auch hier ein befehlsbasiertes System zur Kommunikation und Steuerung zum Einsatz.
+Dabei wird die RAMPS-1.4-Erweiterungsplatine, auf der sich die Schrittmotortreiber befinden, auf dem Arduino Mega angebracht.
 
-\subsection{Was ist ein LIDAR}
+\section{LiDAR}
 
-Ein Lidar (Light Detection and ranging) ist ein Sensor der mithilfe von Lichtwellen Entfernungen messen kann.
-Er sendet dabei einen Lichtstrahl aus und mist die Zeit bis dieser wieder zurück kommt, und wandelt diese mit der Lichtgeschwindigkeit (C) in eine Entfernung um.
-Damit er nicht andere Elektromagnetische Wellen misst, senden LIDAR eien spezielle Frequenz aus und reagieren auch nur auf diese.
-Da bei einem Aufprall Licht nicht immer perfekt reflektiert wird kommt nicht immer 100 \faPercent des gesendetes Strahls zurück. Je nach LIDAR gibt dieser den Prozentsatz auch bei der Messung an. 
+\subsection{Was ist ein LiDAR?}
 
-Generell unterscheidet man zwischen mehreren LIDAR-Typen 
+LiDAR (Light Detection and Ranging) ist ein Messverfahren, bei dem mithilfe von Licht Entfernungen bestimmt werden können.
+Bei der Entfernungsmessung nach dem Laufzeitprinzip wird ein Lichtimpuls ausgesendet und die Zeit gemessen, bis das reflektierte Licht wieder am Sensor eintrifft.
+Anhand dieser Zeit und der Lichtgeschwindigkeit ($c$) kann die Entfernung zum Objekt berechnet werden.
 
-\subsubsection{2D-LIDAR}
+Ein weiteres Messverfahren ist die Lasertriangulation, bei der die Entfernung mithilfe geometrischer Zusammenhänge bestimmt wird. Dieses Verfahren kommt beim verwendeten RPLIDAR A1 zum Einsatz.
 
-\subsubsection{3D-LIDAR}
+Um Störungen durch andere elektromagnetische Strahlung zu reduzieren, verwenden LiDAR-Sensoren Licht mit einer bestimmten Wellenlänge und entsprechende optische Filter.
+Da das Licht beim Auftreffen auf eine Oberfläche nicht vollständig zum Sensor zurückreflektiert wird, kann die Stärke des empfangenen Signals je nach Oberfläche variieren.
+Abhängig vom verwendeten LiDAR-Sensor können zusätzlich zur Entfernung auch Intensitäts- oder Qualitätswerte der jeweiligen Messung ausgegeben werden.
+
+Generell unterscheidet man zwischen mehreren LiDAR-Typen.
+
+\subsubsection{2D-LiDAR}
+
+\subsubsection{3D-LiDAR}
 
 
+\subsection{Auswahl des LiDAR-Sensors}
 
+Bei der Auswahl des LiDAR-Sensors fiel die Entscheidung anhand mehrerer Kriterien auf den RPLIDAR A1 des Herstellers SLAMTEC.
+Zu den wichtigsten Kriterien zählten sowohl der Preis als auch die Präzision der Messungen.
+Ebenfalls wurde darauf geachtet, dass sich der LiDAR-Sensor einfach anschließen und die gemessenen Daten problemlos empfangen lassen.
 
-\subsection{Auswahl des LIDARs}
-Bei der Auswahl des LIDARs haben wir uns anhand von mehreren Kriterien für den A1 Lidar von RPLIDAR entschieden
+Besonders aufgrund des Preises wurde frühzeitig entschieden, einen 2D-LiDAR-Sensor zu verwenden.
+Mit einem Preis von rund 80-100 Euro stellte der RPLIDAR A1 aus unserer Sicht einen geeigneten Einstiegspunkt dar.
 
-\section{Setup der Mikrocontroller}
+\section{Setup der Steuerungskomponenten}
 
-\subsection{Raspberry PI 5 - Setup}
-Auf dem Raspberry PI ist Ubuntu 24.4 LTS installiert, was ein spezielles Linux Betriebssystem für Server ist, also keine grafische Oberfläche besitzt.
-Beim Einrichten des Betriebsystems, auf einem externem Gerät, wurde alles benötigte für eine SSH-Verbindung eingerichtet. 
+\subsection{Raspberry Pi 5 -- Setup}
 
-Nach der instalation des Betriebsystem wurden alle Einstellungen mithilfe von SSH auf dem Raspberry selbst gemacht. 
+Auf dem Raspberry Pi ist Ubuntu Server 24.04 LTS installiert, eine Linux-Distribution für den Serverbetrieb, die standardmäßig keine grafische Benutzeroberfläche besitzt.
+Beim Einrichten des Betriebssystems auf einem externen Rechner wurden bereits alle notwendigen Einstellungen für eine SSH-Verbindung vorgenommen.
 
-Anschließend wurden die für den Betrieb des Systems erforderlichen Softwarepakete installiert. Dazu zählen hauptsächlich ROS 2, dessen Funktionsweise im folgenden Kapitel näher erläutert wird, sowie die zugehörigen Erweiterungen zur Anbindung des SLAMTEC-LiDAR-Sensors.
-Für die Entwicklung der Python-Anwendung werden außerdem verschiedene Bibliotheken wie NumPy zur numerischen Datenverarbeitung und Asyncio zur asynchronen Programmausführung verwendet.
+Nach der Installation des Betriebssystems wurden die weiteren Einstellungen mithilfe von SSH direkt auf dem Raspberry Pi durchgeführt.
+
+Anschließend wurden die für den Betrieb des Systems erforderlichen Softwarepakete installiert. Dazu zählen hauptsächlich ROS 2, dessen Funktionsweise im folgenden Abschnitt näher erläutert wird, sowie die zugehörigen Erweiterungen zur Anbindung des SLAMTEC-LiDAR-Sensors.
+
+Für die Entwicklung der Python-Anwendung werden außerdem verschiedene Bibliotheken wie NumPy zur numerischen Datenverarbeitung und asyncio zur asynchronen Programmausführung verwendet.
+
 Zusätzlich wurden Werkzeuge eingerichtet, welche die Entwicklung und Wartung des Systems erleichtern. Dazu gehören SSH für den Fernzugriff auf den Raspberry Pi sowie Git zur Versionsverwaltung des Quellcodes.
 
 \section{ROS}
-ROS (Robot Operating System) ist ein Open-Source-Framework zur Entwicklung von Robotersystemen. Es ermöglicht die Kommunikation zwischen unabhängigen Softwarekomponenten, sogenannten Nodes, und stellt standardisierte Schnittstellen zur Verarbeitung von Sensordaten, Steuerung von Aktoren sowie Navigation bereit. Trotz seines Namens ist ROS kein eigenständiges Betriebssystem, sondern baut auf einem bestehenden Betriebssystem auf.
 
-\section{Kommuniktion mit dem Mikrocontroller}
-Damit der Raspberry PI die Motoren ansteuern kann wird ein GRBL inspiriertes Systemm verwendet. Hierbei verwenden wir vorprogrammierte Befehle wie L10 welcher den LIDAR-Motor um 10 Steps dreht. 
-Für die kommunikation wird eine UART(Universal Asynchronous Receiver/Transmitter) Bridge, wodurch der Raspberry PI über eine USB-Schnittstelle Serielle Befehle senden und empfangen kann. 
+ROS (Robot Operating System) ist ein Open-Source-Framework zur Entwicklung von Robotersystemen. Es ermöglicht die Kommunikation zwischen unabhängigen Softwarekomponenten, sogenannten Nodes, und stellt standardisierte Schnittstellen zur Verarbeitung von Sensordaten, zur Steuerung von Aktoren sowie zur Navigation bereit. Trotz seines Namens ist ROS kein eigenständiges Betriebssystem, sondern baut auf einem bestehenden Betriebssystem auf.
 
-\chapter{Erhaltung und Verarbeitung der Daten}
+\section{Kommunikation mit dem Mikrocontroller}
+
+Damit der Raspberry Pi die Motoren ansteuern kann, wird ein von GRBL inspiriertes Befehlssystem verwendet.
+Hierbei kommen vordefinierte Befehle wie beispielsweise \texttt{L;10} zum Einsatz, welcher den LiDAR-Motor um zehn Schritte weiterdreht.
+Im vergleich zu 3D-Druckern wird hier ein eigenes, selbstprogrammiertes System verwendet da vorhandene GRBL-Programme oft nicht für unseren Verwendungszweck gemacht wurden.
+
+Für die Kommunikation wird eine USB-UART-Bridge (UART: Universal Asynchronous Receiver/Transmitter) verwendet, wodurch der Raspberry Pi über eine USB-Schnittstelle serielle Befehle senden und empfangen kann.
+Über diesen Weg kann man auch die schon eingebauten seriellen Kommunikationsbefehle des Arduinos verwenden.
+
+\chapter{Erfassung und Verarbeitung der Daten}
+
+Der Raspberry Pi ist über eine USB-Schnittstelle mit einem USB-UART-Adapter verbunden, welcher die gemessenen Daten des LiDAR-Sensors weiterleitet.
+Um auf die Daten zugreifen zu können, veröffentlicht der RPLIDAR-ROS-Treiber diese auf einem eigenen ROS-Topic namens \texttt{/scan}.
+Die auf dem Raspberry Pi ausgeführte Python-Anwendung abonniert dieses Topic und erhält nach jeder vollständigen Umdrehung des Sensors die entsprechenden Messdaten.
 
 \section{Die erhaltenen Daten}
 
+Die Sensordaten werden in Form einer standardisierten ROS-Nachricht des Typs \texttt{LaserScan} bereitgestellt. Diese enthält neben den gemessenen Entfernungen und Intensitätswerten auch Informationen über die Winkelauflösung, den Messbereich und die zeitlichen Eigenschaften des Scans.
+
 \section{Umwandlung der Daten}
+
+Da die erhaltenen Messdaten keine direkten kartesischen Koordinaten der erfassten Punkte enthalten, müssen diese zunächst berechnet werden.
+
+Für die Berechnungen werden mehrere Variablen benötigt:
+
+\begin{enumerate}
+	\item Die Entfernung vom LiDAR-Sensor zum Messpunkt ($a$)
+	\item Der Messwinkel des LiDAR-Sensors ($\alpha$)
+	\item Der Drehwinkel der zusätzlichen LiDAR-Drehachse ($\varphi$)
+	\item Die aktuelle Position des Roboters
+\end{enumerate}
+
+Hinweis: Bei den Berechnungen wird ein Koordinatensystem verwendet, bei dem die Z-Achse nach oben gerichtet ist.
+
+\subsection{Dreieck in der X-Z-Ebene}
+
+Zuerst wird die Höhe des Messpunktes berechnet:
+
+\[
+z = a \cdot \sin(\alpha)
+\]
+
+Danach wird die horizontale Entfernung $d$ als Hilfsvariable für die nachfolgenden Berechnungen bestimmt:
+
+\[
+d = a \cdot \cos(\alpha)
+\]
+
+\subsection{Aufteilung von d in der X-Y-Ebene}
+
+Mithilfe der Hilfsvariable $d$ werden anschließend die Koordinaten $x$ und $y$ berechnet:
+
+\[
+x = d \cdot \cos(\varphi)
+\]
+
+\[
+y = d \cdot \sin(\varphi)
+\]
+
+Mit den berechneten Koordinaten $x$, $y$ und $z$ erhält man die relative Position des Messpunktes.
+
+Sofern das lokale Koordinatensystem des Sensors und das globale Koordinatensystem gleich ausgerichtet sind und kein Positionsversatz zwischen Sensor und Roboter berücksichtigt werden muss, kann die globale Position des Messpunktes durch Addition der aktuellen Roboterposition bestimmt werden.
+
+Andernfalls müssen zusätzlich die Orientierung des Roboters und der Positionsversatz des Sensors berücksichtigt werden.
+
 
 \chapter{Navigation des Roboters}
 
+Für die Navigation des Roboters wird das gleiche System wie für den LIDAR-Motor verwendet. Hierbei werden zwei Motoren, jeweils einer pro Seite mit Befehlen angesteuert. 
+In vielen Räumen kann es dazu kommen das der Roboter den Raum nicht von einer Stelle aus perfekt kartieren kann. Deshalb wird ein System verwendet bei dem der Roboter die selbst erstellte Karte verwendet um sich zu orientieren. 
+
 \section{SLAM}
+Die verwendete Methode wird SLAM (Simultane Lokalisierung und Kartierung) genannt. Hierbei handelt es sich um eine Methode die schon seit mehreren Jahren in vielen Bereichen, besonders für autonome Fahrzeuge verwendet wird. \\
+Auch SLAM kann in mehrere Arten unterteilt werden, welche sich hauptsächlich darin unterscheiden wie man die Daten erhält. In unserem Fall wird ein LIDAR-SLAM verwendet.
+
+Daweil: Quelle: https://de.mathworks.com/discovery/slam.html
+
+\subsection{visuelles SLAM}
+Beim visuellem SLAM (vSLAM) wird als Haupsensor eine Kamera eingesetzt. Doch die große Auflösung kann man mit diesem Verfahren oft auch gut Referenzpunkte für spätere Bewegung erkennen.
+Da der Kamera aber das Tiefenverständnis fehlt wird entweder anhand der Größe von Objekten verwendet um zu schätzen wie weit diese Entfernt sind oder die Tiefe mithilfe eines Abstandsensors erfasst.
+
+\subsection{LIDAR-SLAM}
+Bei der Methode LIDAR-SLAM wird ein LIDAR als Hauptsensor verwendet. Im vergleich mit anderen Sensoren ist ein LDIAR viel präziser wodurch diese Variante besonders oft für autonome Fahrzeuge verwendet wird. 
+
+
+\subsection{Multi-Sensor-SLAM}
+Bei Multi-Sensor-SLAM werden mehrere Sensoren wie Kameras oder LIDARs gemeinsam verwendet wodurch sich deren Vorteile miteinander kombinieren und Nachteile entfernen lassen. 
 
 \section{Frontier Exploration}
+Da der Roboter die Form und Gestalt des Raumes am Anfang nicht kennt kann er auch nicht wissen wo noch Teile fehlen. Hierführ wird ein Algorithmus namens Frontier-Exploration verwendet. 
+Als Grundlage dieser Methode zählt eine zweite Karte von der Top-Down Ansicht, welche nicht mit den genauen Punktdaten gefüllt ist. 
+Stattdessen werden bei uns 3 verschiedene Symbole verwenmdet um den Raum darzustellen: 
+\begin{enumerate}
+	\item #: Zeigt an das man hier noch keine Daten hat, also ein unentdecktes Gebiet darstellt.
+	\item *: Zeigt alle Bereiche an die man schon entdeckt hat und kein Hinderniss wie eine Wand oder ähnliches darstellen.
+	\item +: Markiert Hindernisse wie Wände oder ähnliches auf der Karte. 
+\end{enumerate}
 
-\section{Lidar-Correction}
+Die Karte wird immer vollgefüllt mit # und nach jedem Scan aktuallisiert. Falls die geschätzte Größe zu klein war wird die Karte mit # am Rand erweitert. 
+Sobald an einer stelle ein * und # zusammentrefen weiß man dass sich dort noch ein unentdecktes Gebiet befindet zu welchen man auch hinfahren kann. 
+Ert wenn es keine solche kombination mehr gibt hört der Scan-Vorgang auf.
 
+
+Um Frontier-Exploration Karte im Code gut darzustellen und leicht verwendbar zu machen wechselten wir dort auf einen 2 Dimensionalen Array. 
+Da dieser aber keine genauen Zahlwerte angeben kann und nur ganzzahlige Indezes hat werden mehrere Punkte der richtigen Karte zusammengefasst. 
+Hierbei ist ein Feld des Arrays rund x * y (muss noch testen was da wirklich geht als größe).
+
+\section{LiDAR-Korrektur}
