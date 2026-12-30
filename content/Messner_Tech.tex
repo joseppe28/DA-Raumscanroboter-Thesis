@@ -160,13 +160,13 @@ Da der Roboter die Form und Gestalt des Raumes am Anfang nicht kennt kann er auc
 Als Grundlage dieser Methode zählt eine zweite Karte von der Top-Down Ansicht, welche nicht mit den genauen Punktdaten gefüllt ist. 
 Stattdessen werden bei uns 3 verschiedene Symbole verwenmdet um den Raum darzustellen: 
 \begin{enumerate}
-	\item #: Zeigt an das man hier noch keine Daten hat, also ein unentdecktes Gebiet darstellt.
-	\item *: Zeigt alle Bereiche an die man schon entdeckt hat und kein Hinderniss wie eine Wand oder ähnliches darstellen.
+	\item \#: Zeigt an das man hier noch keine Daten hat, also ein unentdecktes Gebiet darstellt.
+	\item \(*\): Zeigt alle Bereiche an die man schon entdeckt hat und kein Hinderniss wie eine Wand oder ähnliches darstellen.
 	\item +: Markiert Hindernisse wie Wände oder ähnliches auf der Karte. 
 \end{enumerate}
 
-Die Karte wird immer vollgefüllt mit # und nach jedem Scan aktuallisiert. Falls die geschätzte Größe zu klein war wird die Karte mit # am Rand erweitert. 
-Sobald an einer stelle ein * und # zusammentrefen weiß man dass sich dort noch ein unentdecktes Gebiet befindet zu welchen man auch hinfahren kann. 
+Die Karte wird immer vollgefüllt mit \# und nach jedem Scan aktuallisiert. Falls die geschätzte Größe zu klein war wird die Karte mit \# am Rand erweitert. 
+Sobald an einer stelle ein \(*\) und \# zusammentrefen weiß man dass sich dort noch ein unentdecktes Gebiet befindet zu welchen man auch hinfahren kann. 
 Ert wenn es keine solche kombination mehr gibt hört der Scan-Vorgang auf.
 
 
