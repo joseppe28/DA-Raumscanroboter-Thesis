@@ -1,2 +1,60 @@
-\chapter{Mo}
-\ofoot{NothinBL}
+\chapter{3D-Darstellung}
+
+
+\section{Theoretische Grundlagen}
+\subsection{Was ist ein Algorithmus?}
+Unter Algorithmen versteht man das repetitive oder lineare Ausführen konkreter Schritte, um eine Klasse von Problemen zu lösen oder eine Aufgabe auszuführen. Zudem besitzen Algorithmen vier wesentliche Eigenschaften: Finitheit, Ausführbarkeit, dynamische Finitheit, Terminierung.
+Als erstes muss der Algorithmus aus einer endlichen Anzahl an Anweisungen bestehen. Zweitens muss jeder Schritt des Verfahrens für Menschen oder einen Prozessor mechanisch/ mathematische berechenbar sein. Drittens, der Algorithmus muss zu jedem Zeitpunkt nur endlich viel Speicherplatz benötigen. Zum Schluss muss der Algorithmus das Problem mit einer begrenzten Anzahl an Rechenschritten lösen können.
+\subsection{Was ist eine rekursive Funktion/Methode}
+Um eine Funktion/Methode als rekursiv zu bezeichnen, müssen drei wesentliche Vorraussetzungen erfüllt werden. Eine Methode isz rekursiv, wenn sie sich selbst aufruft und bei jedem Funktionsaufruf die veränderten Paramterwerte im Funktionskopf übergeben. Die Wertveränderungen bewegen sich schrittweise zu Abbruchbdeingung. Das führt zum relevantesten Punkt: eine gültige Abbruchbedingung, nicht zuletzt,um einen Stack Overflow zu verhindern. Eine rekursive Methode lässt sich grundsätzlich durch eine klassische Iteration (z.B. while,for, ...) ersezten, jedoch lassen sich bestimmte Probleme mittels einer Rekursion besser und übersichtlicher lösen und vice versa.  
+
+\subsection{Binäre Suche}
+Die binäre Suche basiert auf dem Prinzip \glqq Teile und herrsche\grqq{} (\textit{Divide and Conquer}), indem der Suchraum nach jedem Schritt halbiert wird. Jedoch müssen zentrale Voraussetzungen vorliegen, damit überhaupt ein sinnvolles Ergebnis erzielt wird. Als Erstes müssen die Daten -- egal ob Zahlen oder Namen -- in einer bestimmten Reihenfolge sortiert sein (entweder absteigend oder aufsteigend). Bei dieser Suche wird der Zielwert nicht mit allen Einträgen in der Liste nacheinander verglichen, sondern direkt mit dem mittleren Element. Ist der Zielwert größer bzw.\ kleiner, kann die Suche beim nächsten Durchlauf im verbleibenden Suchraum fortgesetzt und die andere Hälfte problemlos ausgeschlossen werden. Besonders weil sich der Suchraum in jedem Durchlauf halbiert, ist die binäre Suche ressourcenschonend. Die maximale Anzahl der benötigten Vergleiche entspricht dabei dem Logarithmus zur Basis 2 ($\log_2(n)$), weshalb die Laufzeitkomplexität $O(\log n)$ beträgt.
+
+
+
+\subsection{k-d-Tree}
+\todocite{https://www.youtube.com/watch?v=Glp7THUpGow\&list=PLPIKnqriPYgM}
+ Nun beginnt die bedeutende Rolle der Baumstruktur, auch als k-d-Tree bezeichnet , nicht zuletzt, um eine Datenstruktur auf Daten mit k Dimensionen anzuwenden. 
+  Der Ansatz folgt einer Herangehensweise, und zwar wie zuvor, in der binären Suche erwähnt, werden am Anfang die Daten sortiert. Eine binäre Suche mit einer Dimension scheitert bei Daten mit k Dimensionen wie bei einem Raumpunkt. Der Ablauf im Detail: Zunächst wird eines der k Ordnungskriterien ausgewählt, hier die Abszisse, und die Daten werden nach der x-Achse sortiert. Im zweiten Schritt wird der mittlere Wert als Knotenpunkt betrachtet. Im dritten Schritt werden nun die Daten bis zum Knotenpunkt und nach dem Knotenpunkt rekursiv mit dem gleichen Ansatz weiterverarbeitet, jedoch nach dem nächsten Kriterium der y-Achse. Das Verfahren alterniert über die Ordnungskriterien. Dies wird durch den Modulo-Operator berechnet.
+  \begin{itemize}
+  	\item Ebene 0 (Wurzel): $0 \bmod 3 = 0 \rightarrow$ Aufteilung ausschließlich nach der x-Achse
+  	\item Ebene 1: $1 \bmod 3 = 1 \rightarrow$ Aufteilung ausschließlich nach der y-Achse
+  	\item Ebene 2: $2 \bmod 3 = 2 \rightarrow$ Aufteilung ausschließlich nach der z-Achse
+  	\item Ebene 3: $3 \bmod 3 = 0 \rightarrow$ Zyklus beginnt wieder bei der x-Achse
+  \end{itemize}
+
+\subsubsection{Aufbau und Struktur}
+\subsubsection{Nächste-Nachbarn-Suche (Backtracking)}
+\subsection{Principal Component Analysis (PCA)}
+\subsubsection{Kovarianzmatrix}
+\subsubsection{Jacobi-Verfahren}
+\subsection{Oberflächenrekonstruktion}
+\subsubsection{Poisson Surface Reconstruction}
+\subsubsection{Ball Pivoting}
+
+\section{Auswahl der Technologien und Verfahren}
+\subsection{Auswahl der 3D-Bibliothek: Three.js statt Godot}
+\subsection{Auswahl der Datenstruktur: k-d-Tree statt Brute Force}
+\subsection{Auswahl des Verfahrens zur Oberflächenrekonstruktion}
+
+\section{Umsetzung}
+\subsection{Daten empfangen und senden mit PHP}
+\subsection{Aufbau des k-d-Tree und Nachbarschaftssuche}
+\subsection{Berechnung und Darstellung der Oberflächennormalen}
+\subsection{Geplante Erweiterungen und Ausblick}
+\subsubsection{Oberflächenrekonstruktion (Meshing und Triangulierung)}
+\subsubsection{Erstellung der 3D-Heatmaps}
+\subsubsection{Segmentierung der Punktwolke}
+\subsubsection{Datenbankanbindung}
+\subsubsection{Desktop-Anwendung mit Electron}
+
+\chapter{Geschäftsmodell}
+\section{Grundlagen und Komponenten von Geschäftsmodellen}
+\section{Methoden zur Geschäftsmodellentwicklung}
+\section{Geschäftsmodell unserer Diplomarbeit}
+
+\chapter{Wettbewerbsanalyse}
+\section{Grundlagen der Wettbewerbs- und Branchenanalyse}
+\section{Analytische Methoden und Modelle}
+\section{Vergleich relevanter Wettbewerber und Positionierung}
