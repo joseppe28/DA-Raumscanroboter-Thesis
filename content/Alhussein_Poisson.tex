@@ -1,3 +1,4 @@
+
 \chapter{3D-Darstellung}
 
 
@@ -6,7 +7,7 @@
 Unter Algorithmen versteht man das repetitive oder lineare Ausführen konkreter Schritte, um eine Klasse von Problemen zu lösen oder eine Aufgabe auszuführen. Zudem besitzen Algorithmen vier wesentliche Eigenschaften: Finitheit, Ausführbarkeit, dynamische Finitheit, Terminierung.
 Als erstes muss der Algorithmus aus einer endlichen Anzahl an Anweisungen bestehen. Zweitens muss jeder Schritt des Verfahrens für Menschen oder einen Prozessor mechanisch/ mathematische berechenbar sein. Drittens, der Algorithmus muss zu jedem Zeitpunkt nur endlich viel Speicherplatz benötigen. Zum Schluss muss der Algorithmus das Problem mit einer begrenzten Anzahl an Rechenschritten lösen können.
 \subsection{Was ist eine rekursive Funktion/Methode}
-Um eine Funktion/Methode als rekursiv zu bezeichnen, müssen drei wesentliche Vorraussetzungen erfüllt werden. Eine Methode isz rekursiv, wenn sie sich selbst aufruft und bei jedem Funktionsaufruf die veränderten Paramterwerte im Funktionskopf übergeben. Die Wertveränderungen bewegen sich schrittweise zu Abbruchbdeingung. Das führt zum relevantesten Punkt: eine gültige Abbruchbedingung, nicht zuletzt,um einen Stack Overflow zu verhindern. Eine rekursive Methode lässt sich grundsätzlich durch eine klassische Iteration (z.B. while,for, ...) ersezten, jedoch lassen sich bestimmte Probleme mittels einer Rekursion besser und übersichtlicher lösen und vice versa.  
+Um eine Funktion/Methode als rekursiv zu bezeichnen, müssen drei wesentliche Vorraussetzungen erfüllt werden. Eine Methode isz rekursiv, wenn sie sich selbst aufruft und bei jedem Funktionsaufruf die veränderten Paramterwerte im Funktionskopf übergibt. Die Wertveränderungen bewegen sich schrittweise zu Abbruchbdeingung. Das führt zum relevantesten Punkt: eine gültige Abbruchbedingung, nicht zuletzt,um einen Stack Overflow zu verhindern. Eine rekursive Methode lässt sich grundsätzlich durch eine klassische Iteration (z.B. while,for, ...) ersezten, jedoch lassen sich bestimmte Probleme mittels einer Rekursion besser und übersichtlicher lösen und vice versa.  
 
 \subsection{Binäre Suche}
 Die binäre Suche basiert auf dem Prinzip \glqq Teile und herrsche\grqq{} (\textit{Divide and Conquer}), indem der Suchraum nach jedem Schritt halbiert wird. Jedoch müssen zentrale Voraussetzungen vorliegen, damit überhaupt ein sinnvolles Ergebnis erzielt wird. Als Erstes müssen die Daten -- egal ob Zahlen oder Namen -- in einer bestimmten Reihenfolge sortiert sein (entweder absteigend oder aufsteigend). Bei dieser Suche wird der Zielwert nicht mit allen Einträgen in der Liste nacheinander verglichen, sondern direkt mit dem mittleren Element. Ist der Zielwert größer bzw.\ kleiner, kann die Suche beim nächsten Durchlauf im verbleibenden Suchraum fortgesetzt und die andere Hälfte problemlos ausgeschlossen werden. Besonders weil sich der Suchraum in jedem Durchlauf halbiert, ist die binäre Suche ressourcenschonend. Die maximale Anzahl der benötigten Vergleiche entspricht dabei dem Logarithmus zur Basis 2 ($\log_2(n)$), weshalb die Laufzeitkomplexität $O(\log n)$ beträgt.
@@ -15,8 +16,7 @@ Die binäre Suche basiert auf dem Prinzip \glqq Teile und herrsche\grqq{} (\text
 
 \subsection{k-d-Tree}
 \todocite{https://www.youtube.com/watch?v=Glp7THUpGow\&list=PLPIKnqriPYgM}
- Nun beginnt die bedeutende Rolle der Baumstruktur, auch als k-d-Tree bezeichnet , nicht zuletzt, um eine Datenstruktur auf Daten mit k Dimensionen anzuwenden. 
-  Der Ansatz folgt einer Herangehensweise, und zwar wie zuvor, in der binären Suche erwähnt, werden am Anfang die Daten sortiert. Eine binäre Suche mit einer Dimension scheitert bei Daten mit k Dimensionen wie bei einem Raumpunkt. Der Ablauf im Detail: Zunächst wird eines der k Ordnungskriterien ausgewählt, hier die Abszisse, und die Daten werden nach der x-Achse sortiert. Im zweiten Schritt wird der mittlere Wert als Knotenpunkt betrachtet. Im dritten Schritt werden nun die Daten bis zum Knotenpunkt und nach dem Knotenpunkt rekursiv mit dem gleichen Ansatz weiterverarbeitet, jedoch nach dem nächsten Kriterium der y-Achse. Das Verfahren alterniert über die Ordnungskriterien. Dies wird durch den Modulo-Operator berechnet.
+ Nun beginnt die bedeutende Rolle der Baumstruktur, die auch als k-d-Tree bezeichnet wird und für $k$ Dimensionen steht, um eine geeignete Datenstruktur auf mehrdimensionale Daten anzuwenden. Der Ansatz folgt einer klaren Herangehensweise: Wie zuvor in der binären Suche beschrieben, werden die Daten am Anfang sortiert, da eine eindimensionale binäre Suche bei mehrdimensionalen Daten wie einem Raumpunkt scheitert. Im Detail wird zunächst eines der $k$ Ordnungskriterien ausgewählt, hier die Abszisse, und die Punkte werden nach der x-Achse sortiert. Im zweiten Schritt wird der mittlere Wert als Knotenpunkt festgelegt. Jeder Knoten speichert dabei den jeweiligen Punkt sowie Verweise auf zwei Teilbäume: den linken für kleinere Werte und den rechten für größere oder gleich große Werte. Geometrisch betrachtet legt jeder Knoten somit eine achsenparallele Trennebene durch den Raum, die die verbleibende Punktwolke in zwei Bereiche teilt. Im dritten Schritt werden die Daten vor und nach dem Knotenpunkt rekursiv nach demselben Ansatz weiterverarbeitet, jedoch nach dem nächsten Kriterium, hier der y-Achse. Das Verfahren alterniert somit zyklisch über die Ordnungskriterien, was durch den Modulo-Operator berechnet wird:
   \begin{itemize}
   	\item Ebene 0 (Wurzel): $0 \bmod 3 = 0 \rightarrow$ Aufteilung ausschließlich nach der x-Achse
   	\item Ebene 1: $1 \bmod 3 = 1 \rightarrow$ Aufteilung ausschließlich nach der y-Achse
@@ -24,8 +24,14 @@ Die binäre Suche basiert auf dem Prinzip \glqq Teile und herrsche\grqq{} (\text
   	\item Ebene 3: $3 \bmod 3 = 0 \rightarrow$ Zyklus beginnt wieder bei der x-Achse
   \end{itemize}
 
-\subsubsection{Aufbau und Struktur}
 \subsubsection{Nächste-Nachbarn-Suche (Backtracking)}
+
+Um den nächsten Nachbarn zu einem bestimmten Zielpunkt zu finden, reicht es nicht aus, die Punkte nur nach einer einzigen Koordinate zu sortieren. Würden alle Punkte beispielsweise denselben x-Wert besitzen, müsste dennoch jeder einzelne Punkt überprüft werden, um den kleinsten Abstand auf der y-Achse zu finden \todocite{stablesort-kdtree}.
+
+Die Suche im k-d-Tree beginnt an der Wurzel und steigt ähnlich wie bei einem binären Suchbaum nach unten ab. Dabei wechselt das Verfahren in jeder Baumtiefe zyklisch über die Dimensionen, was erneut über den Modulo-Operator berechnet wird ($\text{Achse} = \text{Tiefe} \bmod k$). Während des Abstiegs speichert der Algorithmus laufend den bisher besten gefundenen Punkt (Kandidaten) sowie die kürzeste Distanz $r$ zu diesem Punkt \todocite{stablesort-kdtree}.
+
+Da bei jedem Schritt nach unten nur eine einzelne Achse verglichen wird, kann ein tatsächlich näherer Punkt im nicht besuchten Teilbaum übersehen werden. Aus diesem Grund findet beim Zurückkehren aus der Rekursion das sogenannte Backtracking statt. Auf dem Rückweg wird für jede Ebene geprüft, ob der senkrechte Abstand $r'$ vom Zielpunkt zur Trennebene der anderen Seite kleiner ist als der bisher beste Radius $r$. Ist $r' < r$, könnte sich im nicht besuchten Teilbaum ein noch näherer Punkt befinden, weshalb auch dieser Bereich durchsucht wird. Andernfalls lässt sich der gesamte Teilbaum überspringen \todocite{stablesort-kdtree}.
+Für bessere Laufzeit werden in der Praxis nicht die echten Distanzen mit der Quadratwurzel berechnet, sondern direkt die quadrierten Abstände miteinander verglichen. Dadurch spart der Algorithmus Rechenleistung ein, ohne das Ergebnis zu verändern \todocite{stablesort-kdtree}.
 \subsection{Principal Component Analysis (PCA)}
 \subsubsection{Kovarianzmatrix}
 \subsubsection{Jacobi-Verfahren}
@@ -34,9 +40,9 @@ Die binäre Suche basiert auf dem Prinzip \glqq Teile und herrsche\grqq{} (\text
 \subsubsection{Ball Pivoting}
 
 \section{Auswahl der Technologien und Verfahren}
-\subsection{Auswahl der 3D-Bibliothek: Three.js statt Godot}
-\subsection{Auswahl der Datenstruktur: k-d-Tree statt Brute Force}
-\subsection{Auswahl des Verfahrens zur Oberflächenrekonstruktion}
+\subsection{Auswahl der 3D-Bibliothek: Three.js statt Godot ???}
+\subsection{Auswahl der Datenstruktur: k-d-Tree statt Brute Force ???}
+\subsection{Auswahl des Verfahrens zur Oberflächenrekonstruktion ???}
 
 \section{Umsetzung}
 \subsection{Daten empfangen und senden mit PHP}
