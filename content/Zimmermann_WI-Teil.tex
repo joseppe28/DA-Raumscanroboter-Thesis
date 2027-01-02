@@ -123,7 +123,28 @@ Die Punkte aus Abbildung \ref{fig:EVA} beschrieben:
 	\item \textbf{Budget at Completion (BAC):} Die geplante Gesamtkosten des Projektes bis Fertigstellung.
 	\item \textbf{Cost Variance (CV):} CV gibt an, ob das Projekt zum Stichtag kostenmäßig im Plan liegt. Ein positiver Wert bedeutet, dass die erledigte Arbeit mehr Wert ist als es gekostet hat. Ein negativer Wert bedeutet, dass es mehr kostet, als die erledigte Arbeit wert ist. \\
 	\(CV = EV - AC\)
-	\item \textbf{Schedule Variance (SV):} 
+	\item \textbf{Schedule Variance (SV):} SV gibt an wie man zeitlich im Terminplan liegt. Ein negativer Wert bedeutet man liegt hinter dem Zeitplan. Ein positiver gibt an, das man einen Vorsprung hat. \\
+	\(SV = EV - PV\)
+	\item \textbf{Cost Performance Index (CPI):} Dieser gibt an wie gut die geplanten Kosten mit tatsächlich angefallenen Kosten übereinstimmen.\\
+	\(
+	CPI =
+	\begin{cases}
+		CPI < 1, & \text{Das Projekt ist teurer wie geplant}\\
+		CPI = 1, & \text{Das Projekt ist gleich teuer wie geplant} \\
+		CPI > 1, & \text{Das Projekt ist günstiger wie geplant}
+	\end{cases}
+	\)
+	\item \textbf{Estimate at Completion (EAC):} Die prognostizierten Endkosten, wenn es weiterläuft wie bisher. Dafür werden die geplanten Gesamtkosten durch den CPI dividiert. \\
+	\(EAC = BAC / CPI\)
+	\item \textbf{Schedule Performance Index (SPI):} Der SPI gibt an wie gut man im Zeitplan liegt.\\
+	\(
+	SPI =
+	\begin{cases}
+		SPI < 1, & \text{Langsamer wie geplant}\\
+		SPI = 1, & \text{Gleich schnell wie geplant} \\
+		SPI > 1, & \text{Schneller wie geplant}
+	\end{cases}
+	\) 
 	
 \end{enumerate}
 
